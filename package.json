@@ -1,0 +1,326 @@
+{
+  "name": "zovo-secret-scanner",
+  "displayName": "Offline Secret & .env Auditor",
+  "description": "Inspect .env files in VS Code with masked values by default, regex and entropy secret detection, duplicate-key linting and safe redaction, offline.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/secret-scanner-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/secret-scanner-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/secret-scanner-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "env",
+    "dotenv",
+    "secrets",
+    "secret-scanner",
+    "security",
+    "audit",
+    "redaction",
+    "credentials"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-secscan.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-secscan.viewer",
+        "displayName": "Offline Secret & .env Auditor",
+        "selector": [
+          {
+            "filenamePattern": ".env"
+          },
+          {
+            "filenamePattern": ".env.local"
+          },
+          {
+            "filenamePattern": ".env.example"
+          },
+          {
+            "filenamePattern": ".env.production"
+          },
+          {
+            "filenamePattern": ".env.staging"
+          },
+          {
+            "filenamePattern": "*.env"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoSecScan.openWith",
+        "title": "Open in Offline Secret & .env Auditor",
+        "category": "Offline Secret & .env Auditor",
+        "icon": "$(lock)"
+      },
+      {
+        "command": "zovoSecScan.openSample",
+        "title": "Open the Sample .env File",
+        "category": "Offline Secret & .env Auditor"
+      },
+      {
+        "command": "zovoSecScan.openWalkthrough",
+        "title": "Get Started",
+        "category": "Offline Secret & .env Auditor"
+      },
+      {
+        "command": "zovoSecScan.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Offline Secret & .env Auditor"
+      },
+      {
+        "command": "zovoSecScan.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Offline Secret & .env Auditor"
+      },
+      {
+        "command": "zovoSecScan.auditWorkspace",
+        "title": "Audit workspace .env files for secret leaks (Pro, 1 free try)",
+        "category": "Offline Secret & .env Auditor"
+      },
+      {
+        "command": "zovoSecScan.diffEnvFiles",
+        "title": "Compare two .env files for key drift (Pro, 1 free try)",
+        "category": "Offline Secret & .env Auditor"
+      },
+      {
+        "command": "zovoSecScan.exportRedacted",
+        "title": "Export redacted .env.example and CSV inventory (Pro, 1 free try)",
+        "category": "Offline Secret & .env Auditor"
+      },
+      {
+        "command": "zovoSecScan.zovoPro.auditWorkspace",
+        "title": "Zovo Pro: Audit workspace .env files for secret leaks"
+      },
+      {
+        "command": "zovoSecScan.zovoPro.diffEnvFiles",
+        "title": "Zovo Pro: Compare two .env files for key drift"
+      },
+      {
+        "command": "zovoSecScan.zovoPro.exportRedacted",
+        "title": "Zovo Pro: Export redacted .env.example and CSV inventory"
+      },
+      {
+        "command": "zovoSecScan.zovoTitle.auditWorkspace",
+        "title": "Zovo Pro: Audit workspace .env files for secret leaks"
+      },
+      {
+        "command": "zovoSecScan.zovoTitle.diffEnvFiles",
+        "title": "Zovo Pro: Compare two .env files for key drift"
+      },
+      {
+        "command": "zovoSecScan.zovoTitle.exportRedacted",
+        "title": "Zovo Pro: Export redacted .env.example and CSV inventory"
+      },
+      {
+        "command": "zovoSecScan.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSecScan.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSecScan.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSecScan.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSecScan.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSecScan.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSecScan.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoSecScan.zovoTitle.auditWorkspace",
+          "when": "activeCustomEditorId == 'zovo-secscan.viewer' && config.zovoSecScan.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoSecScan.zovoTitle.diffEnvFiles",
+          "when": "activeCustomEditorId == 'zovo-secscan.viewer' && config.zovoSecScan.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoSecScan.zovoTitle.exportRedacted",
+          "when": "activeCustomEditorId == 'zovo-secscan.viewer' && config.zovoSecScan.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoSecScan.openWith",
+          "when": "resourceFilename =~ /(^\\.env(\\..+)?$|\\.env$)/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoSecScan.zovoPro.auditWorkspace",
+          "when": "resourceFilename =~ /(^\\.env(\\..+)?$|\\.env$)/i && !explorerResourceIsFolder && config.zovoSecScan.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoSecScan.zovoPro.diffEnvFiles",
+          "when": "resourceFilename =~ /(^\\.env(\\..+)?$|\\.env$)/i && !explorerResourceIsFolder && config.zovoSecScan.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoSecScan.zovoPro.exportRedacted",
+          "when": "resourceFilename =~ /(^\\.env(\\..+)?$|\\.env$)/i && !explorerResourceIsFolder && config.zovoSecScan.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoSecScan.auditWorkspace",
+          "when": "config.zovoSecScan.showProTools"
+        },
+        {
+          "command": "zovoSecScan.diffEnvFiles",
+          "when": "config.zovoSecScan.showProTools"
+        },
+        {
+          "command": "zovoSecScan.exportRedacted",
+          "when": "config.zovoSecScan.showProTools"
+        },
+        {
+          "command": "zovoSecScan.zovoPro.auditWorkspace",
+          "when": "false"
+        },
+        {
+          "command": "zovoSecScan.zovoPro.diffEnvFiles",
+          "when": "false"
+        },
+        {
+          "command": "zovoSecScan.zovoPro.exportRedacted",
+          "when": "false"
+        },
+        {
+          "command": "zovoSecScan.zovoTitle.auditWorkspace",
+          "when": "false"
+        },
+        {
+          "command": "zovoSecScan.zovoTitle.diffEnvFiles",
+          "when": "false"
+        },
+        {
+          "command": "zovoSecScan.zovoTitle.exportRedacted",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Offline Secret & .env Auditor",
+      "properties": {
+        "zovoSecScan.maxFileMB": {
+          "type": "number",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 64,
+          "description": "Files up to this size open in the Offline Secret & .env Auditor."
+        },
+        "zovoSecScan.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Environment variables shown on one page of the key/value table."
+        },
+        "zovoSecScan.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (workspace secret audit, .env drift comparison and redacted .env.example export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoSecScan.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 .env files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoSecScan.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.secscan.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoSecScan.start",
+        "title": "Get started with Offline Secret & .env Auditor",
+        "description": "Inspect .env files in VS Code with masked values by default, regex and entropy secret detection, duplicate-key linting and safe redaction, offline.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a .env file",
+            "description": "Click any .env, .env.local, .env.example, .env.production, .env.staging or *.env file in the Explorer, or run Open in Offline Secret & .env Auditor on any open file.\n[Open the sample .env file](command:zovoSecScan.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A .env file open in the auditor showing masked values, detected secrets and lint findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoSecScan.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
